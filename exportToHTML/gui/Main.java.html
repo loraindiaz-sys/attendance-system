@@ -1,0 +1,48 @@
+<html>
+<head>
+<title>Main.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Main.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">attendance_system</span><span class="s2">.</span><span class="s1">gui</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">attendance_system</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">AdminDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">attendance_system</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">TeacherDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">attendance_system</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">StudentDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">application</span><span class="s2">.</span><span class="s1">Application</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">Scene</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">stage</span><span class="s2">.</span><span class="s1">Stage</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Main </span><span class="s0">extends </span><span class="s1">Application </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">AdminDAO adminDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">AdminDAO</span><span class="s2">();</span>
+    <span class="s0">private </span><span class="s1">TeacherDAO teacherDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TeacherDAO</span><span class="s2">();</span>
+    <span class="s0">private </span><span class="s1">StudentDAO studentDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StudentDAO</span><span class="s2">();</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public void </span><span class="s1">start</span><span class="s2">(</span><span class="s1">Stage primaryStage</span><span class="s2">) {</span>
+        <span class="s1">LoginScreen loginScreen </span><span class="s2">= </span><span class="s0">new </span><span class="s1">LoginScreen</span><span class="s2">(</span><span class="s1">primaryStage</span><span class="s2">, </span><span class="s1">adminDAO</span><span class="s2">, </span><span class="s1">teacherDAO</span><span class="s2">, </span><span class="s1">studentDAO</span><span class="s2">);</span>
+        <span class="s1">Scene scene </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scene</span><span class="s2">(</span><span class="s1">loginScreen</span><span class="s2">.</span><span class="s1">getView</span><span class="s2">(), </span><span class="s3">400</span><span class="s2">, </span><span class="s3">400</span><span class="s2">);</span>
+        <span class="s1">primaryStage</span><span class="s2">.</span><span class="s1">setTitle</span><span class="s2">(</span><span class="s4">&quot;Attendance System&quot;</span><span class="s2">);</span>
+        <span class="s1">primaryStage</span><span class="s2">.</span><span class="s1">setScene</span><span class="s2">(</span><span class="s1">scene</span><span class="s2">);</span>
+        <span class="s1">primaryStage</span><span class="s2">.</span><span class="s1">show</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">launch</span><span class="s2">(</span><span class="s1">args</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

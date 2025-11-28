@@ -1,0 +1,64 @@
+<html>
+<head>
+<title>AdminDashboard.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+AdminDashboard.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">attendance_system</span><span class="s2">.</span><span class="s1">gui</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">attendance_system</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">AdminDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">collections</span><span class="s2">.</span><span class="s1">FXCollections</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">collections</span><span class="s2">.</span><span class="s1">ObservableList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Pos</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">control</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">VBox</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">stage</span><span class="s2">.</span><span class="s1">Stage</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">AdminDashboard </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">VBox view</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Stage stage</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">AdminDAO adminDAO</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">AdminDashboard</span><span class="s2">(</span><span class="s1">Stage stage</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">stage </span><span class="s2">= </span><span class="s1">stage</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">adminDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">AdminDAO</span><span class="s2">();</span>
+        <span class="s1">view </span><span class="s2">= </span><span class="s0">new </span><span class="s1">VBox</span><span class="s2">(</span><span class="s3">10</span><span class="s2">);</span>
+        <span class="s1">view</span><span class="s2">.</span><span class="s1">setAlignment</span><span class="s2">(</span><span class="s1">Pos</span><span class="s2">.</span><span class="s1">CENTER</span><span class="s2">);</span>
+
+        <span class="s1">Label title </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Label</span><span class="s2">(</span><span class="s4">&quot;Admin Dashboard&quot;</span><span class="s2">);</span>
+
+        <span class="s1">Button manageTeachersBtn </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Button</span><span class="s2">(</span><span class="s4">&quot;Manage Teachers&quot;</span><span class="s2">);</span>
+        <span class="s1">Button manageStudentsBtn </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Button</span><span class="s2">(</span><span class="s4">&quot;Manage Students&quot;</span><span class="s2">);</span>
+        <span class="s1">Button manageSubjectsBtn </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Button</span><span class="s2">(</span><span class="s4">&quot;Manage Subjects/Sections&quot;</span><span class="s2">);</span>
+        <span class="s1">Button reportsBtn </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Button</span><span class="s2">(</span><span class="s4">&quot;Generate Reports&quot;</span><span class="s2">);</span>
+        <span class="s1">TextArea outputArea </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TextArea</span><span class="s2">();</span>
+        <span class="s1">outputArea</span><span class="s2">.</span><span class="s1">setEditable</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">outputArea</span><span class="s2">.</span><span class="s1">setPrefHeight</span><span class="s2">(</span><span class="s3">250</span><span class="s2">);</span>
+
+        <span class="s1">manageTeachersBtn</span><span class="s2">.</span><span class="s1">setOnAction</span><span class="s2">(</span><span class="s1">e -&gt; outputArea</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Teacher management window&quot;</span><span class="s2">));</span>
+        <span class="s1">manageStudentsBtn</span><span class="s2">.</span><span class="s1">setOnAction</span><span class="s2">(</span><span class="s1">e -&gt; outputArea</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Student management window&quot;</span><span class="s2">));</span>
+        <span class="s1">manageSubjectsBtn</span><span class="s2">.</span><span class="s1">setOnAction</span><span class="s2">(</span><span class="s1">e -&gt; outputArea</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Subjects/Sections management window&quot;</span><span class="s2">));</span>
+        <span class="s1">reportsBtn</span><span class="s2">.</span><span class="s1">setOnAction</span><span class="s2">(</span><span class="s1">e -&gt; outputArea</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;Reports window&quot;</span><span class="s2">));</span>
+
+        <span class="s1">view</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">addAll</span><span class="s2">(</span><span class="s1">title</span><span class="s2">, </span><span class="s1">manageTeachersBtn</span><span class="s2">, </span><span class="s1">manageStudentsBtn</span><span class="s2">, </span><span class="s1">manageSubjectsBtn</span><span class="s2">, </span><span class="s1">reportsBtn</span><span class="s2">, </span><span class="s1">outputArea</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">VBox getView</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">view</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
